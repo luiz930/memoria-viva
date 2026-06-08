@@ -1,0 +1,11 @@
+.next
+node_modules
+dist
+out
+.env
+.env.local
+.env.production
+firebase-debug.log
+firestore-debug.log
+dev-server*.log
+*.tsbuildinfo

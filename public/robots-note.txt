@@ -1,0 +1,1 @@
+Este projeto possui robots dinamico em src/app/robots.ts.

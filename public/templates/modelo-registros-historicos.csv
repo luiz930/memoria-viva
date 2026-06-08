@@ -1,0 +1,4 @@
+fullName,birthDate,birthPlace,deathDate,deathPlace,persecutedGroup,shortBio,sourceName,sourceUrl,photoUrl,recordType,isVerified
+"NAO USAR EM PRODUCAO - Exemplo Pessoa 1","1900","Cidade exemplo","1943","Local exemplo","Judeus","Registro ficticio apenas para demonstrar a estrutura do CSV. Nao importar em producao.","Fonte exemplo","https://example.org/registro-1","","victim","false"
+"NAO USAR EM PRODUCAO - Exemplo Pessoa 2","1910","Cidade exemplo","","","Roma e Sinti","Registro ficticio apenas para demonstrar a estrutura do CSV. Nao importar em producao.","Fonte exemplo","https://example.org/registro-2","","survivor","false"
+"NAO USAR EM PRODUCAO - Exemplo Pessoa 3","","","","","Prisioneiros politicos","Registro ficticio apenas para demonstrar a estrutura do CSV. Nao importar em producao.","Fonte exemplo","https://example.org/registro-3","","victim","false"

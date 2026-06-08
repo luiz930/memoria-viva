@@ -1,0 +1,71 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == "admin@memoriaviva.local";
+    }
+
+    match /victims/{id} {
+      allow read: if resource.data.isVerified == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /survivors/{id} {
+      allow read: if resource.data.isVerified == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /historicalRecords/{id} {
+      allow read: if resource.data.isVerified == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /timelineEvents/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /articles/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /sources/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /visitorMessages/{id} {
+      allow read: if resource.data.approved == true || isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(["name", "message", "approved", "createdAt"])
+        && request.resource.data.approved == false
+        && request.resource.data.name is string
+        && request.resource.data.message is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 800;
+      allow update, delete: if isAdmin();
+    }
+
+    match /safe_import_jobs/{id} {
+      allow read, create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /safe_import_items/{id} {
+      allow read, create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /import_audit_logs/{id} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}

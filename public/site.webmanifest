@@ -1,0 +1,10 @@
+{
+  "name": "Memória Viva",
+  "short_name": "Memória Viva",
+  "description": "Memorial digital dedicado as vitimas do nazismo e do Holocausto.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "pt-BR"
+}

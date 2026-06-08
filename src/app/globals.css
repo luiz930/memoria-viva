@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f5f1e8;
+}
+
+:root.dark {
+  color-scheme: dark;
+  background: #111111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f5f1e8;
+  color: #111111;
+}
+
+.dark body {
+  background: #111111;
+  color: #f5f1e8;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: #bfa46f;
+  color: #111111;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(17, 17, 17, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.025) 1px, transparent 1px),
+    #f5f1e8;
+  background-size: 36px 36px;
+}
+
+.dark .page-shell {
+  background:
+    linear-gradient(rgba(245, 241, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 241, 232, 0.035) 1px, transparent 1px),
+    #111111;
+  background-size: 36px 36px;
+}
+
+.prose-memorial p {
+  margin-top: 1rem;
+  line-height: 1.8;
+}
+
+.prose-memorial ul {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.15rem;
+}
